@@ -45,3 +45,10 @@ the dense-specific residual stays documented.
 - Table: `~/workspace/bwbs-work/cdf_highba_errors.csv`.
 - Fire history: `~/workspace/bwbs-work/disturbance-data/site_fire_pairs.csv`.
 - Baseline errors: `probe_cdf_loocv_*_cdf/`.
+
+## 4. Within-site prior-trajectory follow-up
+
+Prior BA/QMD change and prior gross ingress were tested as history features. Prior BA change has a
+modest leave-one-site-out signal (MAE 42.0 vs 48.5), but the dense-site time split misses the
+1977–1987 pulse by ~100 TPH (late MAE 64.5 vs 85.4), and a post-hoc correction is in-sample
+leakage. No history term ships; see `cdf-within-site-history-negative.md`.
