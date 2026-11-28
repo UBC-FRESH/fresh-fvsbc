@@ -1,4 +1,34 @@
-# fresh-fvsbc 0.41.23
+# fresh-fvsbc 0.41.24
+
+A Python wrapper for the BC variant of the Forest Vegetation Simulator.
+
+Pre-1.0, and the public API can change.
+
+## What changed since 0.41.23
+
+- **CW height ships with an approved BA/TPH-neutral policy.** W37 gives CW in CWH a
+  height–diameter form fitted against the engine's predicted DGM:
+  `HTG10 = 2.1859 + 0.0866*DGM + 0.0014*D − 0.0442*max(0, H−30)`.
+- **Validation.**
+  - A/B (246 CWH intervals): top-height bias **−5.55 → −5.376**, volume bias
+    **−106.98 → −104.18**, BA −4.737 → −4.741.
+  - Fold (65 test / 142 train): test BA 3.3810 (flat), TPH 171.414 → 171.491; train BA
+    4.2705 → 4.2634, TPH 269.067 → 269.124.
+  - BA and TPH are neutral within noise; top height and volume improve. This is shipped under the
+    explicit decision to allow BA/TPH-neutral height improvements.
+- **Engine `fresh-fvsbc-pyfvs 0.4.18`**; patch `w37-cw-engine-dgm.patch.gz`, applied after W38.
+
+```
+pip install "fresh-fvsbc[fvs]==0.41.24"
+```
+
+## Gaps that remain
+
+- CDF dense >100 m²/ha stand: mixed-sign TPH; no available structural covariate separates it.
+- Disturbance: two usable in-interval fire events.
+- No A/B support cells.
+
+## fresh-fvsbc 0.41.23
 
 A Python wrapper for the BC variant of the Forest Vegetation Simulator.
 
