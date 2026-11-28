@@ -57,3 +57,9 @@ fire-response check.
 - Observations (contains PSP ids, kept outside the repo):
   `~/workspace/bwbs-work/disturbance-data/disturbance-observations-bc.csv`.
 - Harness: `scripts/validate_disturbance.py --observations ... --intervals ...`.
+
+## 5. Raw-visit expansion: only two before/after intervals
+
+Building intervals directly from the raw PSP visits around all 96 severity-rated events (including
+sites outside the calibration set) yields **2 usable before/after pairs**; the other 94 sites are
+single-visit or the fire lies outside the measurement window. See `fire-before-after.md`.
