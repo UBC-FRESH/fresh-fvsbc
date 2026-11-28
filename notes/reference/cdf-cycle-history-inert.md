@@ -1,50 +1,42 @@
-# CDF cycle-history term is inert in MORTS
+# CDF cycle-history term: implementable, but not improving
 
-Status: **technical block.** No engine or bundle change; engine stays at the shipped 0.4.18.
+Status: **negative.** W38 stays; no engine or bundle change.
 
-## 1. What was implemented
+## 1. First attempt was inert
 
-A within-site cycle-history term was added to `morts.f`:
+A `SAVE` pair (`LASTBAX`, `LASTQMD`) in `morts.f` changed **zero of 83 intervals**. `MORTS` is
+called many times per cycle with the same BA/QMD, so the saved values were overwritten and the
+history delta was always zero.
 
-- `SAVE` the previous cycle's metric BA and QMD (`LASTBAX`, `LASTQMD`);
-- compute `HSTDBA = BAX − LASTBAX` and `HSTDQD = QMDCM − LASTQMD`;
-- for CDF, BA >60, `HSTDBA > threshold`: multiply mortality by 0.7.
+## 2. Correct cycle-boundary state
 
-Two thresholds were built and run on the expanded clean fold: 4.0 and 1.0.
+The state was moved to an `ICYC` boundary inside `MORTS`:
 
-## 2. Result
+- `ICYC = 1`: initialise `LASTBAX`, `LASTQMD`, set history deltas to zero;
+- `ICYC` changes: `HSTDBA = BAX − LASTBAX`, `HSTDQD = QMDCM − LASTQMD`, then update the saved
+  values.
 
-**Zero of 83 intervals changed** at either threshold. The expanded fold is identical to W38:
+MORTS can then be called repeatedly within a cycle without erasing the prior-cycle delta. This
+changed **5 of 83 intervals**.
 
-```
-test  BA 2.460  TPH 201.342
-train BA 2.015  TPH 164.099
-```
+## 3. Result (expanded clean fold, 5-year cycles)
 
-## 3. Why
+| Build | Test BA MAE | Test TPH MAE | Train BA MAE | Train TPH MAE |
+| --- | ---: | ---: | ---: | ---: |
+| W38, cycles 5 | **2.406** | **200.826** | 1.938 | 164.041 |
+| W38 + history, threshold 1.0, ×0.7 | 2.428 | 200.858 | 1.938 | **163.984** |
 
-`MORTS` is not a once-per-cycle post-growth hook. It is called more than once per cycle and before
-the stand BA/QMD reflect the cycle's growth, so the saved values are overwritten with the same
-current state and `HSTDBA` is effectively zero. A `SAVE` variable in `MORTS` therefore cannot see
-the previous cycle's BA/QMD.
-
-The statistical prior-*interval* model has weak and partly leaky signal (see
-`cdf-within-site-history-negative.md`), and the engine has no input path for prior-interval state.
-A real history term needs either:
-
-1. a once-per-cycle hook after growth (for example `TREGRO`/`GRWCON`), or
-2. prior-interval BA/QMD/ingress passed explicitly into the run.
-
-Neither is a small calibration change.
+The history term changes five intervals. It helps train TPH by 0.06 and worsens held-out BA/TPH.
+The changed intervals include both over-predicted and under-predicted stands; prior BA gain does
+not separate the sign.
 
 ## 4. Consequence
 
-No history term ships. W38 remains the shipped CDF change (engine 0.4.18). The dense-stand mixed
-sign stays documented; the available evidence does not support a within-site history parameter in
-the current engine structure.
+The cycle-history mechanism now works technically, but the term does not improve both BA and TPH.
+W38 remains the shipped CDF change (engine 0.4.18). The dense mixed sign remains an ingress pulse
+that prior BA/QMD growth does not identify.
 
 ## Reproduce
 
-- Builds: W40 threshold 4.0 and 1.0 in `morts.f` (reverted).
-- Folds: `probe_cdf_w40_expanded/`, `probe_cdf_w40b_expanded/` against
-  `probe_cdf_w38_50_expanded/`.
+- Fold: `probe_cdf_w41c_cycles5/` against `probe_cdf_w38_cycles5/`.
+- Earlier inert attempts: `probe_cdf_w40_executed/`, `probe_cdf_w41_expanded/`.

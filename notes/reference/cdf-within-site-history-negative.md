@@ -51,9 +51,9 @@ predict. No engine or bundle change ships.
 - W38 errors: `probe_cdf_w38_50_loocv_*/`.
 - Expanded correction: `probe_cdf_w38_50_expanded/`.
 
-## 6. Engine attempt was inert
+## 6. Engine history term was implemented and tested
 
-A `SAVE`-based cycle-history term in `morts.f` changed **zero of 83 intervals** at thresholds 4.0
-and 1.0. `MORTS` is called more than once per cycle and before the BA/QMD update, so the saved
-state never measures a prior cycle. A history term needs a post-growth hook or explicit prior-interval
-input. See `cdf-cycle-history-inert.md`.
+The first `SAVE`-based attempt was inert because `MORTS` is called many times per cycle. Moving the
+state to an `ICYC` boundary changed 5 of 83 intervals. With 5-year cycles: W38 test BA/TPH
+2.406/200.826 vs history 2.428/200.858; train BA 1.938 (flat), TPH 164.041 → 163.984. The term
+does not improve both. See `cdf-cycle-history-inert.md`.
