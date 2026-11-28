@@ -761,6 +761,50 @@ def test_probe_main_renders_bundle_ingrowth_and_cycles(
     assert rows["cycles"].iloc[0] > 1
 
 
+def test_disturbance_loader_validates_the_contract(tmp_path: Path) -> None:
+    """The per-interval event table needs type and severity in range."""
+    path = tmp_path / "dist.csv"
+    pd.DataFrame(
+        [
+            {"interval_id": "1|1|2000|2010", "type": "Fire", "years_since": 2, "severity": 0.6},
+            {"interval_id": "2|1|2000|2010", "type": "harvest", "years_since": 1, "severity": 1.0},
+        ]
+    ).to_csv(path, index=False)
+    frame = probe._disturbances(path)
+    assert frame.loc["1|1|2000|2010", "type"] == "fire"
+    pd.DataFrame([{"interval_id": "x", "type": "flood", "years_since": 1, "severity": 0.5}]).to_csv(
+        path, index=False
+    )
+    with pytest.raises(ValueError, match="unknown disturbance type"):
+        probe._disturbances(path)
+    pd.DataFrame([{"interval_id": "x", "type": "fire", "years_since": 1, "severity": 2.0}]).to_csv(
+        path, index=False
+    )
+    with pytest.raises(ValueError, match="severity"):
+        probe._disturbances(path)
+
+
+def test_probe_parser_carries_the_disturbance_option() -> None:
+    """A per-interval event table is explicit on the command line."""
+    args = probe._parser().parse_args(
+        [
+            "--data-dir",
+            "data",
+            "--psp-dir",
+            "psp",
+            "--out-dir",
+            "out",
+            "--domain",
+            "CDF",
+            "--candidates",
+            "candidates.json",
+            "--disturbance",
+            "events.csv",
+        ]
+    )
+    assert str(args.disturbance) == "events.csv"
+
+
 def test_candidates_refuses_empty_and_unlabelled_lists(tmp_path: Path) -> None:
     """A candidate file that cannot name a row is refused."""
     path = tmp_path / "candidates.json"
