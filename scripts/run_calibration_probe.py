@@ -274,7 +274,33 @@ def _disturbances(path: Path) -> pd.DataFrame:
     frame["severity"] = pd.to_numeric(frame["severity"], errors="raise")
     if not frame["severity"].between(0.0, 1.0).all():
         raise ValueError("disturbance severity must be between 0 and 1")
+    for name in ("ingress_tph_per_year", "ingress_years"):
+        if name in frame.columns:
+            frame[name] = pd.to_numeric(frame[name], errors="raise")
     return frame.set_index("interval_id")
+
+
+def _disturbance_ingress(event: pd.Series, years: float, cycles: int) -> Keyword | None:
+    """Build a post-disturbance ESTAB block from the event input."""
+    rate = event.get("ingress_tph_per_year")
+    if rate is None or pd.isna(rate):
+        rate = 2.5 if event["type"] == "harvest" else 1.0
+    duration = event.get("ingress_years")
+    if duration is None or pd.isna(duration):
+        duration = 10.0
+    total = max(0.0, float(rate)) * min(float(years), float(duration))
+    if total <= 0.0:
+        return None
+    species = ("FD", "BG", "AC")
+    per_cycle = total / max(cycles, 1) / len(species)
+    if per_cycle < 0.05:
+        return None
+    lines = tuple(
+        Keyword("NATURAL", (str(cycle), sp, f"{per_cycle:.1f}", "100.0"))
+        for cycle in range(1, cycles + 1)
+        for sp in species
+    )
+    return Keyword("ESTAB", nested=lines)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -365,10 +391,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         for raw in sample.to_dict("records"):
             interval = {str(key): value for key, value in raw.items()}
             interval_parameters = tuple(parameters)
+            event_row = None
             if disturbances is not None and interval["interval_id"] in disturbances.index:
                 event = disturbances.loc[interval["interval_id"]]
                 if isinstance(event, pd.DataFrame):
                     event = event.iloc[0]
+                event_row = event
                 factor = 1.0 + (0.5 if event["type"] == "fire" else -0.7) * float(event["severity"])
                 interval_parameters = interval_parameters + tuple(
                     Keyword("MORTMULT", ("1", sp, f"{factor:.4f}", "0", "999"))
@@ -399,6 +427,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                     if args.cycle_years is not None
                     else float(interval["years"]) / cycles
                 )
+            disturbance_estab = (
+                _disturbance_ingress(event_row, float(interval["years"]), cycles)
+                if event_row is not None
+                else None
+            )
             if bundle is not None:
                 ingrowth_keyword_value = bundle.ingrowth_keyword(
                     bec=str(interval["BEC"]),
@@ -421,6 +454,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             block = tuple(bundle_parameters) + interval_parameters
             if ingrowth_keyword_value:
                 block = (*block, ingrowth_keyword_value)
+            if disturbance_estab is not None:
+                block = (*block, disturbance_estab)
             base_keywords = list(keywords_for(interval))
             if cycles > 1:
                 base_keywords = [

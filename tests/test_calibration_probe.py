@@ -761,6 +761,33 @@ def test_probe_main_renders_bundle_ingrowth_and_cycles(
     assert rows["cycles"].iloc[0] > 1
 
 
+def test_disturbance_ingress_builds_the_estab_block() -> None:
+    """The event input drives a post-disturbance ESTAB block."""
+    event = pd.Series({"type": "harvest", "severity": 1.0})
+    block = probe._disturbance_ingress(event, years=16.0, cycles=4)
+    assert block is not None
+    assert block.name == "ESTAB"
+    total = sum(float(line.parameters[2]) for line in block.nested)
+    assert total == pytest.approx(25.0, abs=0.5)  # 2.5 TPH/yr for 10 years
+    custom = probe._disturbance_ingress(
+        pd.Series(
+            {"type": "harvest", "severity": 1.0, "ingress_tph_per_year": 3.0, "ingress_years": 16.0}
+        ),
+        years=16.0,
+        cycles=4,
+    )
+    assert custom is not None
+    assert sum(float(line.parameters[2]) for line in custom.nested) == pytest.approx(48.0, abs=0.2)
+    assert (
+        probe._disturbance_ingress(
+            pd.Series({"type": "harvest", "severity": 1.0, "ingress_tph_per_year": 0.0}),
+            years=16.0,
+            cycles=4,
+        )
+        is None
+    )
+
+
 def test_disturbance_loader_validates_the_contract(tmp_path: Path) -> None:
     """The per-interval event table needs type and severity in range."""
     path = tmp_path / "dist.csv"
