@@ -566,3 +566,4 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - **CW height ships (W37, engine 0.4.18).** Under the approved BA/TPH-neutral policy, CW in CWH uses
   `HTG10 = 2.1859 + 0.0866*DGM + 0.0014*D - 0.0442*max(0,H-30)`. A/B top -5.55 -> -5.376, volume
   -106.98 -> -104.18, BA -4.737 -> -4.741; fold BA/TPH neutral. Wrapper 0.41.24. `w37-cw-engine-dgm.md`.
+- **0.41.24 is live.** Tag `v0.41.24`; engine 0.4.18 published from `w37-cw-engine-dgm.patch.gz`, wrapper 0.41.24. Installed wheel: CWH fold test BA 3.381 / TPH 171.491, train 4.263 / 269.124; A/B top -5.437, volume -105.452, BA -4.741. Shipped under the approved BA/TPH-neutral policy.
