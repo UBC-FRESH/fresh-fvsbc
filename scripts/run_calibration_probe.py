@@ -43,6 +43,7 @@ from fresh_fvsbc.calibration_probe import (
 )
 from fresh_fvsbc.keywords import Keyword
 from fresh_fvsbc.run import run_case
+from fresh_fvsbc.support import SPECIES
 from run_baseline_backtest import _read_trees
 
 __all__ = ["EXIT_BAD_INPUT", "EXIT_OK", "main"]
@@ -116,6 +117,12 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--ingrowth-scale", type=float, default=1.0, metavar="MULT")
     parser.add_argument(
         "--bundle", type=Path, metavar="FILE", help="calibration bundle with an ingrowth model"
+    )
+    parser.add_argument(
+        "--disturbance",
+        type=Path,
+        metavar="CSV",
+        help="per-interval event input: interval_id,type,years_since,severity",
     )
     parser.add_argument("--cycles", type=int, default=1, metavar="N")
     parser.add_argument("--cycle-years", type=float, default=None, metavar="YEARS")
@@ -253,6 +260,23 @@ def _drop_unaccounted_removals(intervals: pd.DataFrame, max_fraction: float) -> 
     return intervals.loc[keep]
 
 
+def _disturbances(path: Path) -> pd.DataFrame:
+    """Read per-interval disturbance events and validate the contract."""
+    frame = pd.read_csv(path)
+    required = {"interval_id", "type", "years_since", "severity"}
+    missing = sorted(required - set(frame.columns))
+    if missing:
+        raise ValueError(f"disturbance table lacks {', '.join(missing)}")
+    frame["type"] = frame["type"].astype(str).str.lower()
+    unknown = sorted(set(frame["type"]) - {"fire", "harvest"})
+    if unknown:
+        raise ValueError(f"unknown disturbance type: {', '.join(unknown)}")
+    frame["severity"] = pd.to_numeric(frame["severity"], errors="raise")
+    if not frame["severity"].between(0.0, 1.0).all():
+        raise ValueError("disturbance severity must be between 0 and 1")
+    return frame.set_index("interval_id")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the probe and write its interval and aggregate tables.
 
@@ -279,6 +303,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             else {}
         )
         bundle: CalibrationBundle | None = load_bundle(args.bundle) if args.bundle else None
+        disturbances = _disturbances(args.disturbance) if args.disturbance else None
         if args.cycles < 1:
             raise ValueError("cycles must be at least one")
         if args.min_dbh < 0:
@@ -339,6 +364,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         for raw in sample.to_dict("records"):
             interval = {str(key): value for key, value in raw.items()}
+            interval_parameters = tuple(parameters)
+            if disturbances is not None and interval["interval_id"] in disturbances.index:
+                event = disturbances.loc[interval["interval_id"]]
+                if isinstance(event, pd.DataFrame):
+                    event = event.iloc[0]
+                factor = 1.0 + (0.5 if event["type"] == "fire" else -0.7) * float(event["severity"])
+                interval_parameters = interval_parameters + tuple(
+                    Keyword("MORTMULT", ("1", sp, f"{factor:.4f}", "0", "999"))
+                    for sp in sorted(SPECIES)
+                )
             records, tree_skips = psp_tree_records(trees, interval, tree_age=args.tree_age)
             if not records:
                 skipped.append(
@@ -383,7 +418,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             # A bundle carries parameters as well as, sometimes, an ingrowth block. The candidate
             # file is the probe's own parameter route; `--bundle` must render the bundle's.
             bundle_parameters = bundle.render() if bundle is not None else ()
-            block = tuple(bundle_parameters) + tuple(parameters)
+            block = tuple(bundle_parameters) + interval_parameters
             if ingrowth_keyword_value:
                 block = (*block, ingrowth_keyword_value)
             base_keywords = list(keywords_for(interval))
@@ -463,6 +498,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "stable_dbh_limit": args.stable_dbh_limit,
                 "max_dbh_growth_rate": args.max_dbh_growth_rate,
                 "max_unaccounted_removal": args.max_unaccounted_removal,
+                "disturbance": str(args.disturbance) if args.disturbance else None,
                 "test_sites": sorted(test_sites),
                 "test_year_from": args.test_year_from,
                 "data_checksum": data_checksum,
