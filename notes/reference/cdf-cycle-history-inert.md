@@ -40,3 +40,9 @@ that prior BA/QMD growth does not identify.
 
 - Fold: `probe_cdf_w41c_cycles5/` against `probe_cdf_w38_cycles5/`.
 - Earlier inert attempts: `probe_cdf_w40_executed/`, `probe_cdf_w41_expanded/`.
+
+## 5. Prior-ingress follow-up
+
+Using prior gross ingress to choose FD/AC mortality (0.5 after ingress, 2.0 after zero/negative)
+improves dense TPH 44.68 → 40.70 but worsens BA 1.23 → 3.03. On the high-BA expanded set, test BA
+1.42 → 3.25 and train TPH 64.86 → 71.00. No ship; see `cdf-prior-ingress-rule.md`.
