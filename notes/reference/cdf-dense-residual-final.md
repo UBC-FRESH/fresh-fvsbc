@@ -32,3 +32,11 @@ model would need sub-interval recruitment observations that the PSP intervals do
 - Engine 0.4.18: W38 CDF QMD ramp, W37 CW height form.
 - Wrapper 0.41.24.
 - No A/B support cells; no fire-response calibration (2 usable events).
+
+## 5. Tree-level new-stem ingress check
+
+New trees were extracted per interval from `faib_tree_detail.csv` (tree present at the second visit
+but not the first). The dense pulses are 18.9 and 16.1 new TPH/yr. A `new_rate ~ BA + QMD` model
+has leave-one-site-out MAE 15.62 vs 12.44 baseline (all CDF) and 3.67 vs 3.56 (high-BA); the dense
+time split predicts 1.8–6.6 vs actual 18.9/16.1. Tree-level ingress does not remove the block. See
+`cdf-tree-ingress-negative.md`.
