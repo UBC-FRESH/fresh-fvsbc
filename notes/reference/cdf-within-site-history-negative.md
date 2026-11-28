@@ -50,3 +50,10 @@ predict. No engine or bundle change ships.
 - Table: `~/workspace/bwbs-work/cdf_highba_w38_history.csv`.
 - W38 errors: `probe_cdf_w38_50_loocv_*/`.
 - Expanded correction: `probe_cdf_w38_50_expanded/`.
+
+## 6. Engine attempt was inert
+
+A `SAVE`-based cycle-history term in `morts.f` changed **zero of 83 intervals** at thresholds 4.0
+and 1.0. `MORTS` is called more than once per cycle and before the BA/QMD update, so the saved
+state never measures a prior cycle. A history term needs a post-growth hook or explicit prior-interval
+input. See `cdf-cycle-history-inert.md`.
