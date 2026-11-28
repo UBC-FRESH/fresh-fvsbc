@@ -1,6 +1,6 @@
 # W37: CW height fitted against the engine's DGM
 
-Status: **best stand-level CW result so far, but BA/TPH do not improve; no ship.**
+Status: **shipped in wrapper 0.41.24 / engine 0.4.18 under the approved BA/TPH-neutral policy.**
 
 ## 1. The fit
 

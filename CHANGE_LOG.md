@@ -563,3 +563,6 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
   201.342; train BA 2.032 -> 2.015, TPH 164.062 -> 164.099 (flat). High-BA LOOCV mean BA 2.34 ->
   2.05, TPH 47.16 -> 43.28. Wrapper 0.41.23, engine 0.4.17. `notes/reference/w38-cdf-qmd-ramp.md`.
 - **0.41.23 is live.** Tag `v0.41.23`; engine 0.4.17 published from `w38-cdf-qmd-ramp.patch.gz`, wrapper 0.41.23. Installed wheel reproduces the expanded fold exactly: test BA 2.460 / TPH 201.342, train BA 2.015 / TPH 164.099. High-BA LOOCV mean BA 2.05 / TPH 43.28.
+- **CW height ships (W37, engine 0.4.18).** Under the approved BA/TPH-neutral policy, CW in CWH uses
+  `HTG10 = 2.1859 + 0.0866*DGM + 0.0014*D - 0.0442*max(0,H-30)`. A/B top -5.55 -> -5.376, volume
+  -106.98 -> -104.18, BA -4.737 -> -4.741; fold BA/TPH neutral. Wrapper 0.41.24. `w37-cw-engine-dgm.md`.
