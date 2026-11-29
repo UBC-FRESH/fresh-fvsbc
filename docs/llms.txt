@@ -7,7 +7,11 @@
 - [Home](index.html): the documentation home for the project.
 - [Installing](installation.html): PyPI and source builds, the patch set, and the release status.
 - [Running a case](usage.html): the command, its population file, its keyword set, and its exit codes.
-- [Reference contracts](reference/index.html): what `fresh-fvsbc` requires, page by page.
+- [Reference](reference/index.html): model status, releases, validation, and the data contracts.
+- [Calibration status](reference/calibration-status.html): supported zones, tiers, bundles, and shipped limits.
+- [Release history](reference/release-history.html): wrapper and engine versions, and the patch series.
+- [Yield benchmark](reference/yield-benchmark.html): FVS vs VDYP vs TIPSY on the same 320 PSP stands.
+- [Calibrating a bundle](guides/calibration-workflow.html): the dataset, baseline, probe, and decision loop.
 
 ## Reference
 
@@ -26,3 +30,4 @@
 ## API
 
 - [API reference](api/index.html): every public function, with its parameters, types, and return values.
+- [Project scripts](api/scripts.html): the calibration, engine-check and audit tools under `scripts/`.

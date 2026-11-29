@@ -111,7 +111,8 @@ The banked calibration bundles are installed with the wrapper, so a run does not
 
    >>> from fresh_fvsbc import DEFAULT_BUNDLES, load_default_bundle
    >>> DEFAULT_BUNDLES
-   ('bwbs-v3', 'cdf-v3', 'cwh-v3', 'mh-v3', 'sbps-v3', 'sbs-v3', 'recruitment-bc-v1')
+   ('bwbs-v3', 'cdf-v3', 'cwh-v3', 'mh-v3', 'pp-v3', 'sbs-v3',
+    'sbsmc2-v3', 'sbsmw-v3', 'sbswk2-v3', 'sbsdw1-v3', 'recruitment-bc-v1')
    >>> bundle = load_default_bundle("cwh-v3")
    >>> [keyword.name for keyword in bundle.render()][:2]
    ['BAIMULT', 'BAIMULT']

@@ -13,5 +13,6 @@ the gates and validate the planning surfaces, and they are not part of the insta
    :maxdepth: 2
 
    package
+   scripts
    check-workflow
    dashboard

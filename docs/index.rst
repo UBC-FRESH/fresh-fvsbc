@@ -18,10 +18,11 @@ zone/subzone table is ``notes/reference/calibration-matrix.md``.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Usage
+   :caption: Guides
 
    installation
    usage
+   guides/calibration-workflow
 
 .. toctree::
    :maxdepth: 2
