@@ -8,6 +8,14 @@ they act, and cite it in their reports. Start with the repository's ``AGENTS.md`
 ``ROADMAP.md``, and add guides, reference contracts, and agent protocols here as the
 project grows.
 
+Current release
+---------------
+
+This site documents ``fresh-fvsbc`` |release| on engine ``fresh-fvsbc-pyfvs 0.4.18``.
+All 11 forested BC zones run on the V3 path. **Every support cell is tier C**: the
+bundles have held-out evidence, but no independent A/B review has been signed. The
+zone/subzone table is ``notes/reference/calibration-matrix.md``.
+
 .. toctree::
    :maxdepth: 2
    :caption: Usage
