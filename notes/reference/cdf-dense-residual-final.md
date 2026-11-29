@@ -30,7 +30,7 @@ model would need sub-interval recruitment observations that the PSP intervals do
 ## 4. Shipped state
 
 - Engine 0.4.18: W38 CDF QMD ramp, W37 CW height form.
-- Wrapper 0.41.24.
+- Wrapper 1.0.0rc1.
 - No A/B support cells; no fire-response calibration (2 usable events).
 
 ## 5. Tree-level new-stem ingress check

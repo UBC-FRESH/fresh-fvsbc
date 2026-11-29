@@ -9,7 +9,7 @@ calibration evidence and the shipped validation numbers.
 
 ## 2. What a reviewer receives
 
-- Shipped versions: wrapper **0.41.24**, engine **0.4.18**.
+- Shipped versions: wrapper **1.0.0rc1**, engine **0.4.18**.
 - Zone/subzone evidence notes under `notes/reference/`:
   - CDF: `w30-cdf-high-ba.md`, `w38-cdf-qmd-ramp.md`
   - CWH: `w11-cwh-height.md`, `w37-cw-engine-dgm.md`

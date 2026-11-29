@@ -1,4 +1,29 @@
-# fresh-fvsbc 0.41.24
+# fresh-fvsbc 1.0.0rc1
+
+A Python wrapper for the BC variant of the Forest Vegetation Simulator.
+
+## Release candidate
+
+This is the 1.0 calibration baseline. All support cells are **C** (provisional, unsigned); no A/B
+claims are made. `notes/reference/calibration-matrix.md` carries the full zone/subzone matrix.
+
+- **Engine `fresh-fvsbc-pyfvs 0.4.18`**, wrapper `1.0.0rc1`.
+- 11 forested BC zones on V3; zone bundles for CWH, SBS, MH, CDF, PP; engine-only for IDF, ICH,
+  BWBS, SBPS, MS, ESSF; subzone bundles for SBSmc2, SBSmw, SBSwk2, SBSdw1.
+- Every shipped bundle has held-out evidence; withdrawn: SBSmk1, SBPS, MS, ESSF.
+- Open defects are documented limits: CDF dense TPH (no remaining covariate signal), fire response
+  (2 usable intervals), A/B cells (signed review pending).
+
+Install:
+
+```
+pip install "fresh-fvsbc[fvs]==1.0.0rc1"
+```
+
+The 1.0 final gate is signed independent reviews (`ab-review-packet.md`) or explicit owner
+acceptance of the C-tier limits.
+
+## fresh-fvsbc 0.41.24
 
 A Python wrapper for the BC variant of the Forest Vegetation Simulator.
 
