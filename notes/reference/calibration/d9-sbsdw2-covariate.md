@@ -32,7 +32,7 @@ The predicted multiplier is rounded to the 0.02–0.08 grid before the mortality
 PL TPH is the useful covariate: denser PL stands need a lower per-tree severity multiplier, and the
 sparse six-tree stand needs a high one. The model halves the gap but still has individual errors.
 
-The remaining outliers are the very small stand and the high-density/high-mortality `4032465`.
+The remaining outliers are the very small stand and the high-density/high-mortality `PSP0031`.
 
 ## 3. Interpretation
 

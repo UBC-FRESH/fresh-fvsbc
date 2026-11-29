@@ -1,7 +1,7 @@
 # Calibration matrix: 1.0-rc baseline
 
-Status: **1.0.0rc1 candidate.** Engine `fresh-fvsbc-pyfvs 0.4.18`, wrapper `1.0.0rc1`.
-All zones/subzones are tier **C** (provisional, unsigned); no A/B cells are claimed.
+Status: **frozen for 1.0.0 (2026-11-29).** Engine `fresh-fvsbc-pyfvs 0.4.18`, wrapper `1.0.0`.
+All zones/subzones are tier **C** (provisional, unsigned); no A/B cells are claimed. The project owner accepted the C-tier limits in `calibration/ab-reviews/owner-acceptance.json`.
 
 ## 1. Method
 

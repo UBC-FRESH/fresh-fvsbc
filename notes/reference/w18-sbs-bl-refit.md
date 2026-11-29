@@ -84,7 +84,7 @@ for FD/PL/SE/HW and relies on W18 for BL.
 
 ## 6. The dense stand
 
-`4004950`-style dense BL at 79 TPH and QMD 15.5 cm: measured growth is about 0.21 cm/yr.
+`PSP0007`-style dense BL at 79 TPH and QMD 15.5 cm: measured growth is about 0.21 cm/yr.
 The legacy row grew it at **0.50**; W18 grows it at **0.28**, with the remaining excess from
 the stand's 45% crown ratio, which the row no longer reads.
 

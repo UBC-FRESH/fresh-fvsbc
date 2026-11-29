@@ -1,6 +1,6 @@
 # A/B support-cell review packet
 
-Status: **prepared; no reviewers designated.** Support cells require a signed external review.
+Status: **owner acceptance recorded; independent reviews still welcome.** The 1.0.0 gate is satisfied by `notes/reference/calibration/ab-reviews/owner-acceptance.json` (project-owner acceptance of the C-tier limits, 2026-11-29).
 
 ## 1. Purpose
 

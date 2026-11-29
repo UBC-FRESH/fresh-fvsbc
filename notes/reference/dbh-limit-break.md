@@ -9,11 +9,11 @@ byvisit table carries the limit as `DBH_LIMIT_TAG`:
 
 | Site | Visit | Year | `DBH_LIMIT_TAG` | Tree DBH min |
 | --- | ---: | ---: | ---: | ---: |
-| 4045242 | 1 | 1976 | 9.1 | 9.1 |
-| 4045242 | 2 | 1986 | 2.0 | 2.8 |
-| 4045242 | 3 | 1996 | 2.0 | — |
+| PSP0044 | 1 | 1976 | 9.1 | 9.1 |
+| PSP0044 | 2 | 1986 | 2.0 | 2.8 |
+| PSP0044 | 3 | 1996 | 2.0 | — |
 
-`4045242|1|1976|1986` is therefore read as 2,646 → 15,233 TPH and 28 → 74 m²/ha, even though the
+`PSP0044|1|1976|1986` is therefore read as 2,646 → 15,233 TPH and 28 → 74 m²/ha, even though the
 start visit never tallied the small stems. Across the calibration intervals, **2,797 of 17,151
 (16%)** change `DBH_LIMIT_TAG` between the two visits; in the SBS subzones every change is the
 same 9.1 → 2.0 step:

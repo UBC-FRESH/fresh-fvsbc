@@ -4,7 +4,7 @@ Status: **shipped in 0.41.11 on engine 0.4.16 (×0.1); verified from PyPI.** Tie
 
 ## 1. The dense site
 
-`4002349|1|2008|2024` starts at BA 112.5 and ends at 153.1, with TPH 526 → 518. Under `cdf-v3`
+`PSP0001|1|2008|2024` starts at BA 112.5 and ends at 153.1, with TPH 526 → 518. Under `cdf-v3`
 the model ends at 117 BA / 370 TPH. The site's earlier intervals localize the failure:
 
 | Interval | BA0 | Observed BA1 | Predicted | Obs TPH1 | Pred TPH1 |

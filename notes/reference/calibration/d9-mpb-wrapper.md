@@ -18,7 +18,7 @@ space-separated line.
 
 ## 2. Installed-path test
 
-The installed wrapper was exercised with the built MPB extension on `4031355|1|2000|2013`:
+The installed wrapper was exercised with the built MPB extension on `PSP0028|1|2000|2013`:
 
 - `MPB MPBSTART 2000` is read;
 - the activity log records `DONE IN 2000`;

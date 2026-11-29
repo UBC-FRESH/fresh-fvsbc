@@ -3,7 +3,7 @@
 Status: **the MPB segment closes the large PL; the 7–15% residual is small PL**
 Date: 2026-11-08
 Build: D9.46 BC MPB extension
-Cases: `4031355|1|2000|2013`, `4031394|1|2001|2014`
+Cases: `PSP0028|1|2000|2013`, `PSP0029|1|2001|2014`
 
 ## 1. Final live PL size
 
@@ -11,8 +11,8 @@ The corrected one-cycle projections at 0.08× INITMORT leave:
 
 | Case | Final live PL/ac | 5–10 cm | 10–12.5 cm | 12.5–15 cm | >15 cm |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `4031355` | 24.78 | 20.48 | 1.92 | 2.38 | 0 |
-| `4031394` | 16.40 | 12.28 | 4.05 | 0.07 | 0 |
+| `PSP0028` | 24.78 | 20.48 | 1.92 | 2.38 | 0 |
+| `PSP0029` | 16.40 | 12.28 | 4.05 | 0.07 | 0 |
 
 No live PL above 15 cm remains. The residual is entirely small PL.
 

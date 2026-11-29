@@ -3,7 +3,7 @@
 Status: **the 10-year MPB segment reaches most of the observed Quesnel PL collapse**
 Date: 2026-11-08
 Build: D9.46 BC MPB extension
-Cases: `4031355|1|2000|2013`, `4031394|1|2001|2014`
+Cases: `PSP0028|1|2000|2013`, `PSP0029|1|2001|2014`
 
 ## 1. Why segment
 
@@ -24,16 +24,16 @@ Corrected 0.08× result at the 10-year MPB segment end:
 
 | Case | Initial live PL/ac | Segment live PL/ac | Segment dead PL/ac | Dead fraction |
 | --- | ---: | ---: | ---: | ---: |
-| `4031355` | 165.12 | 24.78 | 140.34 | **85.0%** |
-| `4031394` | 185.75 | 16.40 | 169.36 | **91.2%** |
+| `PSP0028` | 165.12 | 24.78 | 140.34 | **85.0%** |
+| `PSP0029` | 185.75 | 16.40 | 169.36 | **91.2%** |
 
 Observed PL mortality is 100% at the end of the full interval. The 10-year MPB segment at 0.08×
 removes 85–91% of the initial PL.
 
 Final tree-list check at 2013/2014:
 
-- `4031355`: 85.0% dead at 0.08×, 89.6% at 0.15×; observed 100%.
-- `4031394`: 91.2% dead at 0.08×, 93.3% at 0.15×; observed 100%.
+- `PSP0028`: 85.0% dead at 0.08×, 89.6% at 0.15×; observed 100%.
+- `PSP0029`: 91.2% dead at 0.08×, 93.3% at 0.15×; observed 100%.
 
 The tail is included. Increasing INITMORT cannot force the last 7–15 points; the MPB model leaves
 some live PL even at 0.15×. The residual is a host/size threshold or non-MPB mortality, not a

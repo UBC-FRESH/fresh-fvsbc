@@ -15,8 +15,8 @@ The calibration archive holds **two sites, six intervals**, all in one subzone a
 
 | Site | BEC | Intervals | BA (start) | TPH | Species |
 | --- | --- | ---: | ---: | ---: | --- |
-| 4002608 | `CMAunp` | 3 | 92.5 | 1,200 | BA 337, HW 104, PW 8 |
-| 4002609 | `CMAunp` | 3 | 86.3 | 820 | BA 264, HW 44 |
+| PSP0002 | `CMAunp` | 3 | 92.5 | 1,200 | BA 337, HW 104, PW 8 |
+| PSP0003 | `CMAunp` | 3 | 86.3 | 820 | BA 264, HW 44 |
 
 Mean DBH 30–36 cm, heights 24–27 m, ages 110–124, North Island TSA. Provisional `BAMAX` for
 `CMAunp` is 93.2, so both stands sit at the ceiling and carry almost no growth signal. Two sites

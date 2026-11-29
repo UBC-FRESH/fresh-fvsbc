@@ -31,8 +31,8 @@ Large-tree MPB, corrected one-cycle segment at 0.08× INITMORT:
 
 | Case | Dead PL fraction | Observed |
 | --- | ---: | ---: |
-| `4031355` | 85.0% | 100% |
-| `4031394` | 91.2% | 100% |
+| `PSP0028` | 85.0% | 100% |
+| `PSP0029` | 91.2% | 100% |
 
 The remaining live PL is entirely 5–15 cm. A 16-case high-PL panel confirms the pattern is general:
 the maximum surviving PL DBH is 16.66 cm, and only 0.04 PL/ac above 15 cm survives in one case. Base

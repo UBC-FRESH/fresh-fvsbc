@@ -8,7 +8,7 @@ Issue: #325
 ## 1. What the baseline found
 
 The first W3.1 baseline used the published `fresh-fvsbc-pyfvs 0.3.12` and stopped on
-the interval `4005767|1|1980|1990`. The requested BEC was `KAM MSxk1/01`; FVS echoed
+the interval `PSP0008|1|1980|1990`. The requested BEC was `KAM MSxk1/01`; FVS echoed
 `MSmm/01`.
 
 The cause is a pre-existing `HABTYP` boundary collision. `FULL` is

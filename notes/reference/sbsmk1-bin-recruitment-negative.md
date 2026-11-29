@@ -44,10 +44,10 @@ TPH. The 1970s are 29 of 327 intervals with `next_tph > 5,000`, including post-d
 
 | Interval | BA0 | TPH0 | BA1 | TPH1 |
 | --- | ---: | ---: | ---: | ---: |
-| `4045242\|1\|1976\|1986` | 28.1 | 2,646 | 74.2 | 15,233 |
-| `4045247\|1\|1976\|1986` | 34.2 | 1,969 | 64.8 | 9,477 |
-| `4045266\|1\|1976\|1986` | 20.1 | 1,864 | 37.3 | 8,587 |
-| `4045263\|1\|1976\|1986` | 31.2 | 2,184 | 46.5 | 7,994 |
+| `PSP0044\|1\|1976\|1986` | 28.1 | 2,646 | 74.2 | 15,233 |
+| `PSP0045\|1\|1976\|1986` | 34.2 | 1,969 | 64.8 | 9,477 |
+| `PSP0047\|1\|1976\|1986` | 20.1 | 1,864 | 37.3 | 8,587 |
+| `PSP0046\|1\|1976\|1986` | 31.2 | 2,184 | 46.5 | 7,994 |
 
 Each gains ~10,000 stems in ten years (QMD falls to ~8 cm). That is a post-disturbance regeneration
 pulse, not an untreated stand response; the v1 recruitment model cannot produce it, and no

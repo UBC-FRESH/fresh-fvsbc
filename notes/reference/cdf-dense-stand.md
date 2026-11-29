@@ -4,7 +4,7 @@ Status: **shipped as a bundle change (MORTMULT 0.5 for FD and AC). Tier stays C.
 
 ## 1. The stand
 
-`4002349|1|2008|2024`, CDFmm, 16 years:
+`PSP0001|1|2008|2024`, CDFmm, 16 years:
 
 | | Start | End | Measured |
 | --- | ---: | ---: | ---: |

@@ -21,7 +21,7 @@ class is assigned.
 
 ## 2. Corrected test
 
-For `4024547|1|2001|2006`, the observed dead PL was aggregated by inch classes using
+For `PSP0020|1|2001|2006`, the observed dead PL was aggregated by inch classes using
 `DBH / 2.54`. The resulting CURRMORT vector was scaled and run:
 
 | Multiplier | MPB dead fraction |

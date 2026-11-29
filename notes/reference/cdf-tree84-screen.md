@@ -4,7 +4,7 @@ Status: **diagnosed and screened; no shipped parameter changes; verified from Py
 
 ## 1. The record
 
-The dense site `4002349` is one permanent 0.405 ha `PSP_R` plot; the plot header is identical at
+The dense site `PSP0001` is one permanent 0.405 ha `PSP_R` plot; the plot header is identical at
 2008 and 2024 (0.4046 ha main, 0.0900 ha subplot, blowup 2.47/11.11). The DBH tally limit is 2.0 cm
 at both visits, so the DBH-limit break does not apply here.
 
@@ -34,7 +34,7 @@ The screen writes `screened_intervals.csv`. On the CDF held-out fold it flags ex
 
 ```
 interval_id            BEC    SITE_IDENTIFIER  max_growth_cm_per_year  max_end_dbh_cm
-4002349|1|2008|2024    CDFmm  4002349          18.962                  401.7
+PSP0001|1|2008|2024    CDFmm  PSP0001          18.962                  401.7
 ```
 
 ## 3. Held-out CDF fold
@@ -74,4 +74,4 @@ mortality term stays as shipped; no parameter changed here.
 
 - Raw fold: `~/workspace/bwbs-work/probe_cdf_dense_current/`.
 - Screened fold: `probe_cdf_dense_screened5/` (`--max-dbh-growth-rate 5.0`).
-- Raw tree series: `faib_tree_detail.csv`, site 4002349, tree 84.
+- Raw tree series: `faib_tree_detail.csv`, site PSP0001, tree 84.

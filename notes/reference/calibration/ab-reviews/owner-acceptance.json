@@ -1,0 +1,25 @@
+{
+  "reviewer": "project owner",
+  "affiliation": "UBC FRESH",
+  "date": "2026-11-29",
+  "scope": [
+    "IDF",
+    "ICH",
+    "CWH",
+    "SBS",
+    "BWBS",
+    "SBPS",
+    "MH",
+    "CDF",
+    "MS",
+    "ESSF",
+    "PP"
+  ],
+  "decision": "accepted_c_limits",
+  "evidence": [
+    "directive: implement proposed goal (2026-11-29)",
+    "notes/reference/calibration-matrix.md",
+    "notes/reference/release-1.0-rc.md"
+  ],
+  "comments": "Owner directed implementation of the proposed 1.0.0 goal, which includes acceptance of the documented C-tier limits. No independent A/B reviewer records were supplied."
+}
