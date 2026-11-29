@@ -13,12 +13,12 @@ trees. To calibrate without that bug, this test uses post-2000 PL intervals of f
 
 | Interval | BEC | TSA | PL dead/live | Observed PL mortality |
 | --- | --- | --- | ---: | ---: |
-| `4024547\|1\|2001\|2006` | IDFdk3 | 100 Mile | 48/50 | 96.0% |
-| `4024546\|1\|2001\|2006` | IDFdk3 | 100 Mile | 64/67 | 95.5% |
-| `4024754\|1\|2001\|2006` | IDFdk3 | 100 Mile | 68/72 | 94.4% |
-| `4032478\|1\|2001\|2006` | SBSdw1 | Williams Lake | 81/84 | 96.4% |
-| `4024340\|1\|2002\|2007` | SBSdw2 | Williams Lake | 97/101 | 96.0% |
-| `4024380\|1\|2002\|2007` | SBPSmk | Williams Lake | 104/129 | 80.6% |
+| `PSP0020\|1\|2001\|2006` | IDFdk3 | 100 Mile | 48/50 | 96.0% |
+| `PSP0019\|1\|2001\|2006` | IDFdk3 | 100 Mile | 64/67 | 95.5% |
+| `PSP0021\|1\|2001\|2006` | IDFdk3 | 100 Mile | 68/72 | 94.4% |
+| `PSP0033\|1\|2001\|2006` | SBSdw1 | Williams Lake | 81/84 | 96.4% |
+| `PSP0011\|1\|2002\|2007` | SBSdw2 | Williams Lake | 97/101 | 96.0% |
+| `PSP0012\|1\|2002\|2007` | SBPSmk | Williams Lake | 104/129 | 80.6% |
 
 ## 3. Result
 
@@ -26,12 +26,12 @@ MPB run: `MPBSTART`, `BEETLES 1000`, `STNDSIZE 100`, `HABSUIT 1.0`, `MAXYEARS 15
 
 | Interval | MPB live/dead PL/ac | MPB dead fraction | Observed |
 | --- | ---: | ---: | ---: |
-| `4024547` | 177.23 / 25.12 | 12.4% | 96.0% |
-| `4024546` | 226.33 / 44.82 | 16.5% | 95.5% |
-| `4024754` | 308.41 / 23.44 | 7.1% | 94.4% |
-| `4032478` | 254.51 / 85.44 | 25.1% | 96.4% |
-| `4024340` | 236.87 / 171.87 | 42.1% | 96.0% |
-| `4024380` | 457.76 / 104.76 | 18.6% | 80.6% |
+| `PSP0020` | 177.23 / 25.12 | 12.4% | 96.0% |
+| `PSP0019` | 226.33 / 44.82 | 16.5% | 95.5% |
+| `PSP0021` | 308.41 / 23.44 | 7.1% | 94.4% |
+| `PSP0033` | 254.51 / 85.44 | 25.1% | 96.4% |
+| `PSP0011` | 236.87 / 171.87 | 42.1% | 96.0% |
+| `PSP0012` | 457.76 / 104.76 | 18.6% | 80.6% |
 
 The extension kills PL, but far below the observed collapse on these five-year stands. The response
 is stand-dependent; it is not simply a missing host or a broken scheduler.

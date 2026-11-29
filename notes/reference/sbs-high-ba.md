@@ -8,23 +8,23 @@ The SBS fold's `SBSmc2` intervals, with the bundle as it shipped (`MORTMULT 2` o
 
 | Interval | Fold | BA0 | Observed BA1 | Predicted BA1 | Error | Observed TPH | Predicted TPH |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4044716\|1\|1991\|2001 | test | 45.6 | 52.3 | 66.0 | +13.7 | 2,477 | 1,591 |
-| 4044716\|1\|2001\|2021 | test | 52.3 | 62.3 | 66.0 | +3.7 | 2,402 | 1,107 |
-| 4044717\|1\|1991\|2001 | train | 36.6 | 44.7 | 70.0 | +25.3 | 2,902 | 1,961 |
-| 4044720\|1\|1996\|2014 | train | 63.9 | 70.2 | 61.0 | −9.2 | 2,252 | 1,571 |
-| 4044744\|1\|1990\|2014 | train | 39.8 | 42.6 | 62.0 | +19.4 | 1,751 | 1,240 |
-| 4044949\|1\|1996\|2014 | train | 43.5 | 49.3 | 55.0 | +5.7 | 1,762 | 1,312 |
-| 4044950\|1\|1989\|1999 | train | 54.4 | 53.6 | 73.0 | +19.4 | 4,686 | 2,317 |
-| 4044950\|1\|1999\|2014 | train | 53.6 | 52.2 | 71.0 | +18.8 | 3,477 | 1,460 |
-| 4044951\|1\|1991\|2001 | train | 35.3 | 41.7 | 71.0 | +29.3 | 3,435 | 2,394 |
+| PSP0037\|1\|1991\|2001 | test | 45.6 | 52.3 | 66.0 | +13.7 | 2,477 | 1,591 |
+| PSP0037\|1\|2001\|2021 | test | 52.3 | 62.3 | 66.0 | +3.7 | 2,402 | 1,107 |
+| PSP0038\|1\|1991\|2001 | train | 36.6 | 44.7 | 70.0 | +25.3 | 2,902 | 1,961 |
+| PSP0039\|1\|1996\|2014 | train | 63.9 | 70.2 | 61.0 | −9.2 | 2,252 | 1,571 |
+| PSP0040\|1\|1990\|2014 | train | 39.8 | 42.6 | 62.0 | +19.4 | 1,751 | 1,240 |
+| PSP0041\|1\|1996\|2014 | train | 43.5 | 49.3 | 55.0 | +5.7 | 1,762 | 1,312 |
+| PSP0042\|1\|1989\|1999 | train | 54.4 | 53.6 | 73.0 | +19.4 | 4,686 | 2,317 |
+| PSP0042\|1\|1999\|2014 | train | 53.6 | 52.2 | 71.0 | +18.8 | 3,477 | 1,460 |
+| PSP0043\|1\|1991\|2001 | train | 35.3 | 41.7 | 71.0 | +29.3 | 3,435 | 2,394 |
 
 Ten intervals average **+13.1 m²/ha** of BA and **−1,067 TPH**: the model grows fewer, much bigger trees.
-The stands are `BL`-dominated (5,736 BL TPH at `4044950`, 2,702 at `4044717`, 1,801 at `4044716`),
+The stands are `BL`-dominated (5,736 BL TPH at `PSP0042`, 2,702 at `PSP0038`, 1,801 at `PSP0037`),
 so the four-species mortality bundle never touched them.
 
 ## 2. Separating the causes
 
-`4044950|1|1989|1999` (measured BA 54.4 → 53.6, TPH 5,786 → 4,686, QMD 11 cm):
+`PSP0042|1|1989|1999` (measured BA 54.4 → 53.6, TPH 5,786 → 4,686, QMD 11 cm):
 
 | Setting | TPH | BA |
 | --- | ---: | ---: |
@@ -38,7 +38,7 @@ With mortality off, BA reaches 182 from 54 — growth is far too high. With grow
 toward `BAMAX`, and the `BA/BAMAX` blend then books the excess as self-thinning: that is why turning
 growth down also raises TPH.
 
-`4044717|1|1991|2001` shows the same shape (mortality 0: 105 BA from 36.6; growth 0: 41).
+`PSP0038|1|1991|2001` shows the same shape (mortality 0: 105 BA from 36.6; growth 0: 41).
 
 ## 3. The change
 

@@ -7,14 +7,14 @@ Cases: reconstructed from `psp4-growth/intervals.csv` and raw FAIA tree detail
 
 ## 1. Cases
 
-The D9.48 low-PL case (`4033913`, 9% PL) was a negative control and killed only 0.3% of PL.
+The D9.48 low-PL case (`PSP0036`, 9% PL) was a negative control and killed only 0.3% of PL.
 These three intervals are post-2000 high-PL stands:
 
 | Interval | BEC | TSA | PL trees | PL dead | Observed PL mortality |
 | --- | --- | --- | ---: | ---: | ---: |
-| `4025471\|1\|2001\|2014` | SBPSmk | 100 Mile | 71 | 68 | 95.8% |
-| `4031394\|1\|2001\|2014` | SBSmw | Quesnel | 27 | 27 | 100% |
-| `4031355\|1\|2000\|2013` | SBSmw | Quesnel | 34 | 34 | 100% |
+| `PSP0024\|1\|2001\|2014` | SBPSmk | 100 Mile | 71 | 68 | 95.8% |
+| `PSP0029\|1\|2001\|2014` | SBSmw | Quesnel | 27 | 27 | 100% |
+| `PSP0028\|1\|2000\|2013` | SBSmw | Quesnel | 34 | 34 | 100% |
 
 Each was rebuilt from the start tree list and run with:
 
@@ -32,9 +32,9 @@ END
 
 | Interval | MPB final live PL/ac | MPB final dead PL/ac | Dead fraction |
 | --- | ---: | ---: | ---: |
-| `4025471` | 355.05 | 363.29 | 50.6% |
-| `4031394` | 21.37 | 164.38 | 88.5% |
-| `4031355` | 35.30 | 129.81 | 78.6% |
+| `PSP0024` | 355.05 | 363.29 | 50.6% |
+| `PSP0029` | 21.37 | 164.38 | 88.5% |
+| `PSP0028` | 35.30 | 129.81 | 78.6% |
 
 The MPB extension now produces large PL mortality on the high-PL stands. The low-PL negative
 control remains near zero. This is the first evidence that the linked extension can reach the
@@ -47,7 +47,7 @@ IF (NUMYRS .GT. 10) NUMYRS = 10
 ```
 
 Raising the cap to 30 is not a valid fix: the cumulative dead column then double-counts the same
-dead trees (for `4025471`, final dead rose from 363 to 2,497 against an initial 718 live PL). The
+dead trees (for `PSP0024`, final dead rose from 363 to 2,497 against an initial 718 live PL). The
 MPB rate-of-loss arrays and event bookkeeping are designed around a 10-year outbreak.
 
 The correct next step is to split longer PSP intervals into <=10-year cycles with an explicit
@@ -65,7 +65,7 @@ without fixing the cumulative dead accounting.
 
 ## 4. Decision
 
-- Use high-PL stands for MPB calibration; keep `4033913` as a negative control.
+- Use high-PL stands for MPB calibration; keep `PSP0036` as a negative control.
 - Reconcile the MPB table end year with the interval end year before fitting severity.
 - Calibrate one outbreak configuration on training PL stands and hold out others.
 - Check non-PL BA/TPH on every run.

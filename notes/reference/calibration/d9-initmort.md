@@ -27,8 +27,8 @@ Using the inch-class observed vector on the five-year high-PL stands:
 | 0.20× | 100% |
 | 1.00× | 100% |
 
-`INITMORT` is extremely sensitive and saturates quickly. On `4024547`, 0.05× gives 77.6% and 0.10×
-gives 100%; observed is 96.0%. On `4024380`, 0.05× already gives 100%; observed is 80.6%.
+`INITMORT` is extremely sensitive and saturates quickly. On `PSP0020`, 0.05× gives 77.6% and 0.10×
+gives 100%; observed is 96.0%. On `PSP0012`, 0.05× already gives 100%; observed is 80.6%.
 
 ## 3. Interpretation
 

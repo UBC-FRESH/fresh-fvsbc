@@ -1,6 +1,6 @@
 # fresh-fvsbc 1.0.0rc1: calibration baseline
 
-Status: **published 1.0.0rc1** (wrapper and wheel). Engine `fresh-fvsbc-pyfvs 0.4.18`; wrapper `1.0.0rc1`.
+Status: **superseded by 1.0.0.** The release candidate was published; see `release-1.0.0.md`.
 All support cells are **C** (provisional, unsigned).
 
 ## What is in the candidate

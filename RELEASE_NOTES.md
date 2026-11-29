@@ -1,4 +1,26 @@
-# fresh-fvsbc 1.0.0rc1
+# fresh-fvsbc 1.0.0
+
+A Python wrapper for the BC variant of the Forest Vegetation Simulator.
+
+## 1.0.0 final
+
+The calibration baseline is frozen. All support cells are **C**; the project owner accepted the
+documented limits (`notes/reference/calibration/ab-reviews/owner-acceptance.json`).
+
+- **Engine `fresh-fvsbc-pyfvs 0.4.18`**, wrapper `1.0.0`.
+- 11 forested BC zones on V3; zone bundles for CWH, SBS, MH, CDF, PP; engine-only for IDF, ICH,
+  BWBS, SBPS, MS, ESSF; subzone bundles for SBSmc2, SBSmw, SBSwk2, SBSdw1.
+- Frozen validation matrix: `notes/reference/calibration-matrix.md`.
+- Data-policy audit clean; shipped bundles byte-identical to records.
+- Open defects are documented limits: CDF dense TPH, fire response, A/B reviews.
+
+Install:
+
+```
+pip install "fresh-fvsbc[fvs]==1.0.0"
+```
+
+## fresh-fvsbc 1.0.0rc1
 
 A Python wrapper for the BC variant of the Forest Vegetation Simulator.
 
@@ -172,7 +194,7 @@ Pre-1.0, and the public API can change.
   adds only 63–81 m²/ha intervals. A >90 fit would be validated on the same site it was fitted on.
 - **New data screen: `--max-unaccounted-removal`.** It drops intervals whose TPH/BA loss is not
   explained by recorded dead trees (harvest/plot changes). On the CDF fold it removes
-  `4002933|1|2008|2022`, `4002809|1|2002|2022` and `4002975|1|1944|1947`; with the tree-84 screen
+  `PSP0005|1|2008|2022`, `PSP0004|1|2002|2022` and `PSP0006|1|1944|1947`; with the tree-84 screen
   the held-out TPH MAE falls from 50.6 to **36.1**.
 
 **No shipped parameter changed**; `cdf-v3` and the engine stay as in 0.41.19.
@@ -203,7 +225,7 @@ Pre-1.0, and the public API can change.
   to 101.7 cm, observed BA is 123.8 against the model's 125. The reported ~28 m²/ha defect is not a
   growth response.
 - **New calibration screen: `--max-dbh-growth-rate`.** The probe matches live trees at both visits
-  and drops intervals with an impossible DBH jump. At 5 cm/yr it flags exactly the `4002349|1|2008|2024`
+  and drops intervals with an impossible DBH jump. At 5 cm/yr it flags exactly the `PSP0001|1|2008|2024`
   interval and writes `screened_intervals.csv`.
 - **Held-out CDF fold:** BA MAE **3.01 → 1.34**, TPH MAE 50.6 → 50.2 with the interval screened.
   Correcting the observation instead of dropping the interval gives BA 1.33, so the two agree.

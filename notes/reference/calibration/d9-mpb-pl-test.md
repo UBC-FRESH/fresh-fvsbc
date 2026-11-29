@@ -2,12 +2,12 @@
 
 Status: **kill path is active but default outbreak parameters produce almost no PL mortality**
 Date: 2026-11-08
-Case: `runtime/d7-100mile/runs/bamax30-4033913_1_2006_2013`
+Case: `runtime/d7-100mile/runs/bamax30-PSP0036_1_2006_2013`
 Build: D9.46 BC MPB extension
 
 ## 1. Test stand
 
-`4033913|1|2006|2013`, SBPSmk, 100 Mile area:
+`PSP0036|1|2006|2013`, SBPSmk, 100 Mile area:
 
 - 3,609 trees/ha at start;
 - 9% PL in the stand;

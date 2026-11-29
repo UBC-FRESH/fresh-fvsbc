@@ -4,7 +4,7 @@ Status: **negative result.** No change shipped; `cdf-v3` and engine 0.4.11 stay 
 
 ## 1. The hypothesis
 
-The dense stand `4002349|1|2008|2024` is 33 m²/ha short at BA 112 → 153. The proposed
+The dense stand `PSP0001|1|2008|2024` is 33 m²/ha short at BA 112 → 153. The proposed
 explanation was a missing density/high-BA growth term, to be fitted on CDF training
 intervals and validated on the held-out fold.
 

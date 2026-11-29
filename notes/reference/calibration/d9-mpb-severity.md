@@ -16,15 +16,15 @@ and run with `MPBSTART` and `MAXYEARS 10`.
 
 | Interval | Set | Observed | 20× | 50× |
 | --- | --- | ---: | ---: | ---: |
-| `4024547` | train | 0.960 | 0.875 | 0.916 |
-| `4024546` | train | 0.955 | 0.853 | 0.879 |
-| `4024754` | train | 0.944 | 0.632 | 0.646 |
-| `4032478` | holdout | 0.964 | 0.921 | 0.928 |
-| `4024340` | holdout | 0.960 | 0.945 | 0.950 |
-| `4024380` | holdout | 0.806 | 0.718 | 0.719 |
+| `PSP0020` | train | 0.960 | 0.875 | 0.916 |
+| `PSP0019` | train | 0.955 | 0.853 | 0.879 |
+| `PSP0021` | train | 0.944 | 0.632 | 0.646 |
+| `PSP0033` | holdout | 0.964 | 0.921 | 0.928 |
+| `PSP0011` | holdout | 0.960 | 0.945 | 0.950 |
+| `PSP0012` | holdout | 0.806 | 0.718 | 0.719 |
 
-A common 50× multiplier gives credible holdout mortality for `4032478` and `4024340`
-(0.928 and 0.950), and `4024380` is low (0.719 vs 0.806). Training `4024754` remains an outlier
+A common 50× multiplier gives credible holdout mortality for `PSP0033` and `PSP0011`
+(0.928 and 0.950), and `PSP0012` is low (0.719 vs 0.806). Training `PSP0021` remains an outlier
 (0.646 vs 0.944).
 
 ## 3. Important interpretation

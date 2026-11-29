@@ -9,8 +9,8 @@ Panel: 7 five-year/six-year SBSdw2 intervals
 
 The SBSdw2 stratum was expanded from three to seven high-PL intervals:
 
-- `4024340`, `4024339`, `4024338`;
-- `4024448`, `4032464`, `4032465`, `4032466`.
+- `PSP0011`, `PSP0010`, `PSP0009`;
+- `PSP0017`, `PSP0030`, `PSP0031`, `PSP0032`.
 
 All are five or six years, so the 10-year MPB cap is not involved.
 
@@ -24,16 +24,16 @@ Leave-one-site-out with a single INITMORT multiplier per SBSdw2:
 
 The main outliers:
 
-- `4024448` has only six PL trees; predicted 0.464 vs observed 0.833.
-- `4032465` predicted 0.832 vs observed 0.658.
-- `4024339` predicted 0.636 vs observed 0.904.
+- `PSP0017` has only six PL trees; predicted 0.464 vs observed 0.833.
+- `PSP0031` predicted 0.832 vs observed 0.658.
+- `PSP0010` predicted 0.636 vs observed 0.904.
 
 ## 3. Interpretation
 
 - `INITMORT` remains the correct lever.
 - A single SBSdw2 scalar is not enough; the stratum is heterogeneous in stand structure and/or
   non-MPB mortality.
-- The small `4024448` stand is too sparse to carry a calibration weight.
+- The small `PSP0017` stand is too sparse to carry a calibration weight.
 - The next options are:
   1. a stand covariate severity model within SBSdw2;
   2. `ACTSURF` for a direct surface-kill diagnostic;

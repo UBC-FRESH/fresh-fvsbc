@@ -18,9 +18,9 @@ projects a loss:
 
 | Interval | Observed TPH | Predicted TPH | New trees found in the next visit |
 | --- | ---: | ---: | ---: |
-| `4024432` 1997–2018 | 3,138 | 2,260 | 1,022 |
-| `4024433` 1986–1997 | 3,255 | 2,310 | 2,165 |
-| `4024433` 1997–2018 | 4,438 | 2,792 | 1,679 |
+| `PSP0014` 1997–2018 | 3,138 | 2,260 | 1,022 |
+| `PSP0015` 1986–1997 | 3,255 | 2,310 | 2,165 |
+| `PSP0015` 1997–2018 | 4,438 | 2,792 | 1,679 |
 
 The new trees are overwhelmingly FD. The FVS base run has no natural-regeneration block, so it
 cannot represent this ingrowth. A low `MORTMULT` compensated for it in D7.3 by saving existing
@@ -52,7 +52,7 @@ python scripts/run_calibration_probe.py \
   --out-dir runtime/idfdk-ingrowth --domain IDFdk --per-bec 5 \
   --candidates notes/reference/calibration/d7-idfdk-ingrowth-candidates.json \
   --ingrowth notes/reference/calibration/d7-idfdk-ingrowth.json \
-  --test-sites 4024432,4024433,4024439,4025039,4025040
+  --test-sites PSP0014,PSP0015,PSP0016,PSP0022,PSP0023
 ```
 
 ## 4. Result

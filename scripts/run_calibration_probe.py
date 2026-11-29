@@ -13,7 +13,7 @@ Command-line usage::
       --data-dir runtime/calibration --psp-dir "$FAIB_PSP_DIR" \
       --out-dir runtime/probe --domain SBPS --per-bec 5 \
       --candidates notes/reference/calibration/d7-sbps-candidates.json \
-      --test-sites 4030915,4026046,4026848
+      --test-sites PSP0027,PSP0025,PSP0026
 """
 
 from __future__ import annotations
