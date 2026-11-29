@@ -31,7 +31,7 @@ From source
 -----------
 
 If there is no wheel for your platform, the build recipe is ADR 0004, ADR 0006, and ADR 0013: clone the pinned
-fork, apply eleven patch sets, and build. It needs `gfortran`, `meson`, `ninja` and `patchelf`, and it
+fork, apply the patch sets listed below, and build. It needs `gfortran`, `meson`, `ninja` and `patchelf`, and it
 takes a few minutes:
 
 .. code-block:: console
@@ -63,18 +63,29 @@ takes a few minutes:
    $ gunzip -c notes/reference/calibration/w22-sbs-bl-density.patch.gz | git -C PyFVS/fvs apply -
    $ gunzip -c notes/reference/calibration/w28-sbsmc2-stem-shape.patch.gz | git -C PyFVS/fvs apply -
    $ gunzip -c notes/reference/calibration/w30-cdf-high-ba-mort.patch.gz | git -C PyFVS/fvs apply -
-   $ SETUPTOOLS_SCM_PRETEND_VERSION=0.4.16 pip install --no-build-isolation ./PyFVS \
+   $ gunzip -c notes/reference/calibration/w38-cdf-qmd-ramp.patch.gz | git -C PyFVS/fvs apply -
+   $ gunzip -c notes/reference/calibration/w37-cw-engine-dgm.patch.gz | git -C PyFVS/fvs apply -
+   $ gunzip -c notes/reference/calibration/d9-mpb-bc.patch.gz | git -C PyFVS/fvs apply -
+   $ SETUPTOOLS_SCM_PRETEND_VERSION=0.4.18 pip install --no-build-isolation ./PyFVS \
        --config-settings=setup-args="-Dfvsvariants=bc"
    $ pip install fresh-fvsbc
 
 The third patch adds the 19 W2.3 subzones and their provisional defaults. Without it the variant still
 builds, but those codes fall back to ``ICHmw2/01``; ``run_case`` refuses that fallback rather than
 returning a plausible run. The fourth fixes the ``KAM`` + ``MS`` boundary collision that made
-``MSxk1`` resolve as ``MSmm``. The final seventeen patches add the five-zone prototype, fix the SBPS small-tree height branch, add the BWBS V3 growth and mortality tables, restore SBS large-tree growth, put CWH, MH, and CDF on the V3 path with fitted large-tree diameter growth, fit CWH height growth for six species, give SBS a per-subzone maximum basal area, make PP resolve as PP with its measured caps, put MS, ESSF, and PP on the V3 path, refit the SBS BL growth row, add the CWH small-tree density response, add the SBS BL density term, add the SBSmc2 stem-shape mortality term, and add the CDF high-BA mortality interaction. The
-patched wheel is versioned ``0.4.16`` and is the ``fvs`` extra for ``fresh-fvsbc 1.0.0``. The wrapper
-now accepts the five prototype zones; the binary carries their provisional parser and defaults. That
-is deployment plumbing, not calibration: IDFdk and SBS have passed holdouts; CWH has an
-unsigned growth pilot and BWBS carries the unsigned V3 calibration in ``w5-bwbs-v3``; none is certified. CDF and MH carry V3 candidates; CMA is out of scope by decision.
+``MSxk1`` resolve as ``MSmm``. The remaining patches add the five-zone prototype, the SBPS small-tree
+height branch, the BWBS V3 growth and mortality tables, SBS large-tree growth, CWH/MH/CDF on the V3
+path, CWH height growth, SBS per-subzone maximum basal area, PP caps and site series, MS/ESSF/PP on
+the V3 path, the SBS BL refits, the CWH and SBS BL density responses, the SBSmc2 stem-shape term, the
+CDF high-BA mortality interaction, the CDF QMD mortality ramp (W38), the CW engine height–diameter
+form (W37), and the mountain pine beetle BC adjustments (D9).
+
+The patched wheel is versioned ``0.4.18`` and is the ``fvs`` extra for ``fresh-fvsbc 1.0.0``. All 11
+forested BC zones run on the V3 path; zone bundles ship for CWH, SBS, MH, CDF and PP, subzone bundles
+for SBSmc2, SBSmw, SBSwk2 and SBSdw1, and the other zones run engine-only. **Every support cell is tier
+C**: the bundles have held-out evidence, but no independent A/B review has been signed. The full
+zone/subzone table, metrics and withdrawals are in ``notes/reference/calibration-matrix.md``, and the
+release limits are in ``notes/reference/release-1.0.0.md``. CMA is out of scope by decision.
 
 
 What you get

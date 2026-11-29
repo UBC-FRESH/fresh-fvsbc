@@ -40,6 +40,9 @@ on:
       - "notes/reference/calibration/w22-sbs-bl-density.patch.gz"
       - "notes/reference/calibration/w28-sbsmc2-stem-shape.patch.gz"
       - "notes/reference/calibration/w30-cdf-high-ba-mort.patch.gz"
+      - "notes/reference/calibration/w37-cw-engine-dgm.patch.gz"
+      - "notes/reference/calibration/w38-cdf-qmd-ramp.patch.gz"
+      - "notes/reference/calibration/d9-mpb-bc.patch.gz"
       - ".github/workflows/wheels.yml"
   workflow_dispatch:
     inputs:
