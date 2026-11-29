@@ -95,17 +95,19 @@ python notes/reference/benchmark/build_yield_benchmark.py \
   --psp-dir /srv/shared-data/gep/ws4/tmp/inv01-data/psp \
   --out-dir ~/workspace/bwbs-work/yield-benchmark --per-zone 40
 
-# VDYP 7 forward, from the built HCSV inputs
+# VDYP 7 forward, from the built HCSV inputs (see "VDYP runner" below)
 java -cp "$VDYP_CP" RunHcsv \
   yield-benchmark/vdyp/VDYP7_INPUT_POLY.csv \
   yield-benchmark/vdyp/VDYP7_INPUT_LAYER.csv \
   yield-benchmark/vdyp/vdyp_yield.csv 0 300 1
 
-PYTHONPATH=/srv/shared-data/gep/ws4/fresh-tipsy/src \
-TIPSY_DATABASE=/path/to/tipsy/Database \
+# TIPSY 4.5 tables, via fresh-tipsy
+export TIPSY_DATABASE=/path/to/tipsy/Database
+fresh-tipsy db extract --source "$TIPSY_DATABASE" --out /path/to/tipsy-cache
+PYTHONPATH=/path/to/fresh-tipsy/src \
 python notes/reference/benchmark/tipsy_benchmark.py \
   --benchmark yield-benchmark/benchmark_stands.csv \
-  --catalog /path/to/catalog/manifest.json --source "$TIPSY_DATABASE" \
+  --catalog /path/to/tipsy-cache/manifest.json --source "$TIPSY_DATABASE" \
   --out yield-benchmark/tipsy/tipsy_yield.csv
 
 PYTHONPATH=notes/reference/benchmark:src python notes/reference/benchmark/compare_yield_benchmark.py \
@@ -116,6 +118,30 @@ PYTHONPATH=notes/reference/benchmark:src python notes/reference/benchmark/compar
   --tipsy yield-benchmark/tipsy/tipsy_yield.csv \
   --out-dir yield-benchmark
 ```
+
+### VDYP runner
+
+`RunHcsv.java` (this directory) wraps the VDYP forward engine so it reads the
+two HCSV files and writes `Output_YldTbl.csv`, with no console and no database.
+It targets the open-source `bcgov/vdyp` library, not the Windows VDYP7 build:
+
+```bash
+# JDK 21 and the Maven wrapper that ships with the repository
+export JAVA_HOME=/path/to/jdk-21
+cd /path/to/vdyp
+./lib/mvnw -B -DskipTests -Dformatter.skip -pl :vdyp-extended-core -am install
+./lib/mvnw -B -q -pl :vdyp-extended-core dependency:build-classpath \
+  -Dmdep.outputFile=/path/to/cp.txt -DincludeScope=runtime
+
+# opencsv excludes commons-logging, which VDYP's logger needs at run time
+export VDYP_CP="$(cat /path/to/cp.txt):/path/to/commons-logging.jar"
+javac -cp "$VDYP_CP" -d . notes/reference/benchmark/RunHcsv.java
+```
+
+The engine reports each skipped polygon on stderr; a `processed=0 skipped=N`
+line means the HCSV input failed validation, most often because `FEATURE_ID`
+is not numeric or the species columns are not interleaved
+`SPECIES_CD_n,SPECIES_PCT_n`.
 
 ## 7. Limits
 

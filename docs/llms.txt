@@ -5,6 +5,7 @@
 ## Start here
 
 - [Home](index.html): the documentation home for the project.
+- [Installing](installation.html): PyPI and source builds, the patch set, and the release status.
 - [Running a case](usage.html): the command, its population file, its keyword set, and its exit codes.
 - [Reference contracts](reference/index.html): what `fresh-fvsbc` requires, page by page.
 
