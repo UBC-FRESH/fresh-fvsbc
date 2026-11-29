@@ -1,6 +1,6 @@
 # fresh-fvsbc 1.0.0: final calibration baseline
 
-Status: **1.0.0 final.** Engine `fresh-fvsbc-pyfvs 0.4.18`; wrapper `1.0.0`.
+Status: **published 1.0.0** (wrapper and wheel). Engine `fresh-fvsbc-pyfvs 0.4.18`; wrapper `1.0.0`.
 All zones/subzones are **C**; the project owner accepted the documented limits.
 
 ## 1. What ships
