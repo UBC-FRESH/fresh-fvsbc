@@ -87,18 +87,23 @@ Merchantable volume MAE (m³/ha):
 | SBPS | 65.7 | 45.3 | 277.9 |
 | SBS | 65.9 | 74.4 | 180.1 |
 
-Top height MAE (m):
+Top height MAE (m), against a PHF-weighted **dominant** height (top 200 TPH)
+so FVS's `TopHt` is compared like with like (see `top-height-definition.md`):
 
 | Zone | FVS | VDYP | TIPSY |
 | --- | ---: | ---: | ---: |
-| BWBS | 2.89 | 1.11 | 3.91 |
-| CDF | 5.05 | 0.97 | 7.83 |
-| CWH | 7.03 | 2.30 | 6.39 |
-| ESSF | 5.14 | 1.27 | 5.39 |
-| ICH | 4.50 | 1.57 | 5.94 |
-| IDF | 4.53 | 1.36 | 4.40 |
-| SBPS | 2.30 | 1.25 | 3.32 |
-| SBS | 3.60 | 2.02 | 3.92 |
+| BWBS | 1.31 | 2.80 | 4.32 |
+| CDF | 1.30 | 4.67 | 11.73 |
+| CWH | 2.22 | 6.35 | 8.95 |
+| ESSF | 1.68 | 5.36 | 6.78 |
+| ICH | 1.72 | 6.16 | 5.26 |
+| IDF | 1.27 | 6.24 | 6.95 |
+| SBPS | 1.10 | 2.87 | 4.66 |
+| SBS | 1.53 | 4.04 | 3.94 |
+
+VDYP's and TIPSY's height *levels* sit about +4.7 m and +5.2 m above the
+dominant definition, which is a different-estimator offset, not model error.
+Read the height *change* row for the fair cross-model comparison.
 
 ## 4. Interval change
 
@@ -145,25 +150,25 @@ Top height MAE (m):
 
 | Zone | FVS | VDYP | TIPSY |
 | --- | ---: | ---: | ---: |
-| BWBS | 1.00 | 1.11 | 0.95 |
-| CDF | 1.53 | 0.87 | 0.69 |
-| CWH | 2.20 | 1.93 | 1.53 |
-| ESSF | 1.39 | 1.27 | 0.96 |
-| ICH | 1.31 | 1.55 | 0.99 |
-| IDF | 1.15 | 1.38 | 1.14 |
-| SBPS | 1.02 | 1.37 | 1.20 |
-| SBS | 1.07 | 1.86 | 1.42 |
+| BWBS | 0.92 | 1.03 | 0.86 |
+| CDF | 1.23 | 0.61 | 0.53 |
+| CWH | 1.81 | 1.25 | 1.07 |
+| ESSF | 1.27 | 1.12 | 0.85 |
+| ICH | 1.30 | 1.72 | 1.24 |
+| IDF | 0.89 | 1.37 | 1.18 |
+| SBPS | 0.85 | 1.41 | 1.19 |
+| SBS | 0.84 | 1.74 | 1.21 |
 
 ## 5. Pooled result
 
 | Model | BA MAE | TPH MAE | Volume MAE | Height MAE |
 | --- | ---: | ---: | ---: | ---: |
-| FVS end | 5.5 | **190** | **73** | 4.4 |
-| VDYP end | **5.3** | 465 | 89 | **1.5** |
-| TIPSY end | 19.8 | 346 | 321 | 5.0 |
-| FVS change | 5.3 | **189** | 52 | 1.3 |
-| VDYP change | **3.9** | 208 | **42** | 1.4 |
-| TIPSY change | 4.1 | 232 | 46 | **1.1** |
+| FVS end | 5.5 | **190** | **73** | **1.5** |
+| VDYP end | **5.3** | 465 | 89 | 4.8 |
+| TIPSY end | 19.8 | 346 | 321 | 6.4 |
+| FVS change | 5.3 | **189** | 52 | 1.1 |
+| VDYP change | **3.9** | 208 | **42** | 1.3 |
+| TIPSY change | 4.1 | 232 | 46 | **1.0** |
 
 ## 6. Where each model wins
 
@@ -173,7 +178,7 @@ Top height MAE (m):
 - **FVS wins absolute volume in 7/8 zones** (BWBS, CDF, CWH, ESSF, ICH, IDF,
   SBS); VDYP wins SBPS.
 - **VDYP wins basal area level** (4/8 zones outright, effectively tied in the
-  rest) **and top height in 8/8**, and it has the best volume *change* in 6/8
+  rest), and it has the best volume *change* in 6/8
   zones. Its weakness is density: the VRI reconstruction drops roughly 540 TPH
   at year zero, so absolute TPH is badly low even when BA is right.
 - **VDYP has the best growth response** (ΔBA best in 6/8 zones, Δvolume best in
@@ -182,9 +187,11 @@ Top height MAE (m):
   BA/TPH/volume are far off (BA +12 m²/ha, volume +271 m³/ha even after
   density matching). Its interval *change* is competitive and it has the best
   height change, so the growth signal is good; the level is not transferable.
-- **FVS top height is biased low** (pooled −4.3 m; CWH −7.0 m). That is a
-  definition/curve issue, not a density issue, and it is the clearest FVS
-  defect this benchmark exposes.
+- **The earlier "FVS top height is biased low" finding was a definition
+  mismatch, not a model defect.** FVS `TopHt` is a dominant-band height; the
+  backtest compared it with the tallest measured tree. Against a 200 TPH
+  dominant definition FVS has MAE 1.5 m (CWH 2.2 m) and bias −0.5 m, and it is
+  the best of the three on height level. See `top-height-definition.md`.
 
 ## 7. Limits
 
@@ -199,8 +206,10 @@ Top height MAE (m):
 - Volume definitions differ (FVS `MCuM`, VDYP `PRJ_VOL_CU`, TIPSY
   `volume_merch`); all are close-utilization merchantable volumes, but they are
   not the same estimator.
-- FVS top height is read from `FVS_Summary_Metric.TopHt`; the PSP observation is
-  the tallest measured tree. The two are not identical definitions.
+- FVS top height is read from `FVS_Summary_Metric.TopHt` and compared with a
+  200 TPH dominant height; the old plot-maximum comparison overstated the gap
+  by about 3 m. VDYP `PRJ_DOM_HT` and TIPSY `height_top` are further
+  definitions, so cross-model height levels are not directly comparable.
 
 ## 8. Reproduction
 

@@ -271,6 +271,12 @@ def compare(
                 frame[f"{prefix}_end_{metric}"] - frame[f"{prefix}_{metric}"]
             )
 
+    # FVS reports TopHt for the dominant band, so compare like with like and
+    # keep the plot maximum as ``top_height_max`` for reference.
+    frame["top_height_max"] = frame["top_height1"]
+    frame["observed_top_height"] = frame["top_height_dom1"]
+    frame["observed_delta_top_height"] = frame["top_height_dom1"] - frame["top_height_dom0"]
+
     summary = pd.concat(
         [summarise_model(frame, prefix) for prefix in ("fvs", "vdyp", "tipsy")],
         ignore_index=True,

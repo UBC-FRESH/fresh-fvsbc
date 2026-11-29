@@ -40,6 +40,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from fresh_fvsbc.backtest import dominant_height
+
 __all__ = ["build_benchmark", "main"]
 
 EXIT_OK: int = 0
@@ -495,6 +497,7 @@ def build_benchmark(
     frame = _stand_rows(intervals, trees, site_age, min_dbh=min_dbh)
     eligible = _eligible(frame, min_years=min_years, max_years=max_years)
     sample = _sample(eligible, per_zone)
+    sample = _add_dominant_height(sample, trees)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "vdyp").mkdir(exist_ok=True)
@@ -524,6 +527,8 @@ def build_benchmark(
         "tph1",
         "volume1",
         "top_height1",
+        "top_height_dom0",
+        "top_height_dom1",
         "age_bh",
         "age_tot",
         "site_index",
@@ -540,6 +545,31 @@ def build_benchmark(
     layer.to_csv(out_dir / "vdyp" / "VDYP7_INPUT_LAYER.csv", index=False)
     _tipsy_inputs(sample).to_csv(out_dir / "tipsy" / "tipsy_inputs.csv", index=False)
     return sample
+
+
+def _add_dominant_height(sample: pd.DataFrame, trees: pd.DataFrame) -> pd.DataFrame:
+    """Attach the FVS-comparable dominant height at both visits.
+
+    FVS reports ``TopHt`` for the dominant/co-dominant band, not the tallest
+    tree, so the benchmark records a 200- TPH dominant height alongside the
+    plot maximum.
+    """
+    plots = pd.DataFrame(
+        sorted({(row.SITE_IDENTIFIER, row.PLOT) for row in sample.itertuples(index=False)}),
+        columns=["SITE_IDENTIFIER", "PLOT"],
+    )
+    subset = trees.merge(plots, on=["SITE_IDENTIFIER", "PLOT"], how="inner")
+    dominant = (
+        subset.groupby(["SITE_IDENTIFIER", "PLOT", "VISIT_NUMBER"], group_keys=False)
+        .apply(lambda group: dominant_height(group, 200.0), include_groups=False)
+        .rename("top_height_dom")
+        .reset_index()
+    )
+    start = dominant.rename(columns={"VISIT_NUMBER": "visit0", "top_height_dom": "top_height_dom0"})
+    end = dominant.rename(columns={"VISIT_NUMBER": "visit1", "top_height_dom": "top_height_dom1"})
+    return sample.merge(start, on=["SITE_IDENTIFIER", "PLOT", "visit0"], how="left").merge(
+        end, on=["SITE_IDENTIFIER", "PLOT", "visit1"], how="left"
+    )
 
 
 def _parser() -> argparse.ArgumentParser:
