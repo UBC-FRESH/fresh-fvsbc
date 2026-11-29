@@ -38,6 +38,7 @@ __all__ = [
     "SPECIES_ALIASES",
     "classes_for",
     "compare_rows",
+    "dominant_height",
     "keywords_for",
     "psp_tree_records",
     "run_backtest",
@@ -243,6 +244,49 @@ def psp_tree_records(
             }
         )
     return records, skipped
+
+
+def dominant_height(trees: pd.DataFrame, tph: float = 200.0) -> float:
+    """Return the mean height of the tallest trees per hectare.
+
+    FVS reports ``TopHt`` as the height of the dominant and co-dominant trees,
+    not the single tallest tree. Comparing it with a plot maximum confounds a
+    definition difference with a growth error, so the backtest and the yield
+    benchmark use this estimator instead.
+
+    Parameters
+    ----------
+    trees : pandas.DataFrame
+        Live trees with ``HEIGHT`` and ``phf`` columns. Rows with a missing
+        height are ignored.
+    tph : float, optional
+        Number of tallest trees per hectare to average. Defaults to 200, which
+        matches FVS's dominant/co-dominant band on the PSP plots.
+
+    Returns
+    -------
+    float
+        The ``phf``-weighted mean height, or ``nan`` when no usable tree
+        remains.
+
+    Raises
+    ------
+    ValueError
+        If ``tph`` is not positive.
+    """
+    if tph <= 0:
+        raise ValueError("tph must be positive")
+    live = trees.dropna(subset=["HEIGHT"])
+    if live.empty:
+        return float("nan")
+    ordered = live.sort_values("HEIGHT", ascending=False)
+    selected = ordered[ordered["phf"].cumsum() <= tph]
+    if selected.empty:
+        selected = ordered.head(1)
+    total = float(selected["phf"].sum())
+    if total <= 0:
+        return float(selected["HEIGHT"].iloc[0])
+    return float((selected["HEIGHT"] * selected["phf"]).sum() / total)
 
 
 def keywords_for(interval: Mapping[str, object]) -> tuple[Keyword, ...]:

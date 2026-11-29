@@ -34,9 +34,16 @@ passing every filter, which is itself a sample-size finding.
 ## 3. Common denominator
 
 All three models see trees with **DBH ≥ 7.5 cm**, which is VDYP's primary
-utilization layer. For FVS the tree list is filtered before the run; for VDYP
-the layer's `BASAL_AREA_75`/`STEMS_PER_HA_75` are built from the same filter;
-the PSP observed BA/TPH/volume at both visits are recomputed on the same filter.
+utilization layer.
+
+Top height is the **dominant** height (PHF-weighted mean of the tallest 200
+trees per hectare), because FVS reports `TopHt` for the dominant band rather
+than the plot maximum. `top-height-definition.md` carries the evidence; the
+shared estimator is `fresh_fvsbc.backtest.dominant_height`.
+
+For FVS the tree list is filtered before the run; for VDYP the layer's
+`BASAL_AREA_75`/`STEMS_PER_HA_75` are built from the same filter; the PSP
+observed BA/TPH/volume at both visits are recomputed on the same filter.
 
 ## 4. Model inputs
 
