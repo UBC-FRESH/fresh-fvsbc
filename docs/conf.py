@@ -21,6 +21,9 @@ extensions: list[str] = [
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 autodoc_member_order = "bysource"
+# Optional dependencies that autodoc must not require. The FreshForge provider
+# is documented from a mock; the docs build installs only the core package.
+autodoc_mock_imports = ["freshforge"]
 napoleon_numpy_docstring = True
 napoleon_google_docstring = False
 napoleon_use_param = True
