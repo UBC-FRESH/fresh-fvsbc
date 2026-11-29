@@ -25,14 +25,14 @@
     {
       "domain": "CWH-4cm",
       "path": "notes/reference/calibration/d7-cwh-4cm-bundle.json",
-      "sha256": "sha256:6f276e4d181e71b7e812d1ebd5167e5002cba2726c754b6af893acaf7bcef9f6",
-      "bytes": 6452
+      "sha256": "sha256:dc76c39b92b3582aebcb95511cd1352b403b1a4c334fc3795a137d6808e74545",
+      "bytes": 6453
     },
     {
       "domain": "ICHmw2-Arrow-Cascadia",
       "path": "notes/reference/calibration/d9-ichmw2-candidate-bundle.json",
-      "sha256": "sha256:1d0691df18198d1facde84abdb04b6b6bc5aecc638b25d4fe5f332725f6d6c23",
-      "bytes": 4123
+      "sha256": "sha256:b0843b67ee4e985bafc1ca438424602e999483a9f2b30d917752f1e17e1abffb",
+      "bytes": 4124
     }
   ],
   "required_checks": [

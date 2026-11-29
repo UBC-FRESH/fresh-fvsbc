@@ -1,6 +1,6 @@
 # W37: CW height fitted against the engine's DGM
 
-Status: **shipped in wrapper 0.41.24 / engine 0.4.18 under the approved BA/TPH-neutral policy; verified from PyPI.**
+Status: **shipped in wrapper 1.0.0rc1 / engine 0.4.18 under the approved BA/TPH-neutral policy; verified from PyPI.**
 
 ## 1. The fit
 
