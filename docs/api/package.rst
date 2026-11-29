@@ -24,11 +24,27 @@ below are listed in the order the pipeline uses them.
    :members:
    :show-inheritance:
 
+.. automodule:: fresh_fvsbc.support
+   :members:
+   :show-inheritance:
+
 .. automodule:: fresh_fvsbc.bundle
    :members:
    :show-inheritance:
 
+.. automodule:: fresh_fvsbc.ingrowth
+   :members:
+   :show-inheritance:
+
 .. automodule:: fresh_fvsbc.backtest
+   :members:
+   :show-inheritance:
+
+.. automodule:: fresh_fvsbc.calibration_probe
+   :members:
+   :show-inheritance:
+
+.. automodule:: fresh_fvsbc.disturbance
    :members:
    :show-inheritance:
 
@@ -52,10 +68,18 @@ below are listed in the order the pipeline uses them.
    :members:
    :show-inheritance:
 
+.. automodule:: fresh_fvsbc.dataset
+   :members:
+   :show-inheritance:
+
 .. automodule:: fresh_fvsbc.run
    :members:
    :show-inheritance:
 
 .. automodule:: fresh_fvsbc.cli
+   :members:
+   :show-inheritance:
+
+.. automodule:: fresh_fvsbc.freshforge
    :members:
    :show-inheritance:
