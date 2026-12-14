@@ -577,3 +577,19 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - **Yield benchmark: FVS vs VDYP vs TIPSY.** 320 PSP stands across 8 zones, one interval each, common 7.5 cm DBH denominator, and the observed species, site index and age given to all three models. VDYP 7 forward ran headless from rebuilt VRI layers; TIPSY 4.5 tables were queried through `fresh-tipsy` with a density-matched run. End state and interval change are reported per zone. `notes/reference/yield-comparison-1.0.md`, `notes/reference/yield-benchmark.md`, harness in `notes/reference/benchmark/`.
 - **Top-height gap resolved as a definition mismatch.** FVS `TopHt` is a dominant-band height; the backtest compared it with the tallest measured tree, which manufactured a -3.79 m year-zero bias. Against a 200 TPH dominant definition FVS MAE is 1.52 m pooled and 2.22 m in CWH (previously 7.03 m), with BA and TPH unchanged. Added the tested `fresh_fvsbc.backtest.dominant_height` (`tests/test_top_height.py`). `notes/reference/top-height-definition.md`.
 - **Sphinx docs brought to the 1.0.0 state.** `docs/installation.rst` now names engine 0.4.18 and patches w37, w38 and d9-mpb-bc; the site shows release 1.0.0 and the tier-C status; `wheels.yml` triggers on the three patch files it applies, and `docs/conf.py` derives the release from the source tree.
+
+## 2026-12-14
+
+- **Mortality calibration evidence and plans landed (#858).**
+  `notes/reference/fvs-mortality-calibration/` holds 53 files (the BEC /
+  maximum-BA audit, the KC backtests, the tree-level survival targets and their
+  tables); `notes/plans/` holds `fvs-mortality-calibration-idf.md` and
+  `fvs-bec-rollout.md`. They were written in a ws4 checkout's working tree and
+  were moved here untracked on 2026-12-14; `notes/bc-calibration.md` links them.
+- Six site-level tables of the same evidence are withheld: they carry raw BC PSP
+  site identifiers, which this repository must not track. They are kept under
+  `data/private/fvs-mortality-calibration/`, and the directory's README names them.
+- The plans record that the full KC/GL reruns and the mortality calibration
+  remain, and that no calibration has been claimed.
+- Dashboard: green on the head commit (lint, format, types, tests, validator,
+  docs).

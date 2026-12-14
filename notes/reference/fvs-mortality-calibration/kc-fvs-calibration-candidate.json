@@ -1,0 +1,6 @@
+{
+  "groups": {"FD": ["FD"], "SE": ["SE"], "PL": ["PL"], "HW": ["EP", "AT", "OH"]},
+  "species_to_group": {"FD": "FD", "SE": "SE", "PL": "PL", "EP": "HW", "AT": "HW", "OH": "HW"},
+  "ba_multiplier": {"FD": 1.3, "SE": 1.3, "PL": 1.3, "HW": 1.3},
+  "mortality_multiplier": {"FD": 1.2, "SE": 5.0, "PL": 10.0, "HW": 8.0}
+}

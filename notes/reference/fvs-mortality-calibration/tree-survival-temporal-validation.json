@@ -1,0 +1,24 @@
+[
+  {
+    "split": "train_1993_2004_test_2008_2013",
+    "train_rows": 28733,
+    "test_rows": 7127,
+    "train_sites": 152,
+    "test_sites": 53,
+    "test_log_loss": 1.2825556421778044,
+    "test_brier": 0.2780521282444644,
+    "test_obs_annual": 0.01674019607843137,
+    "test_pred_weighted": 0.01036204310480022
+  },
+  {
+    "split": "train_1993_2008_test_2013",
+    "train_rows": 38734,
+    "test_rows": 5072,
+    "train_sites": 183,
+    "test_sites": 38,
+    "test_log_loss": 1.0257134218107655,
+    "test_brier": 0.2288828787010115,
+    "test_obs_annual": 0.012406439044396596,
+    "test_pred_weighted": 0.01079138224109301
+  }
+]
