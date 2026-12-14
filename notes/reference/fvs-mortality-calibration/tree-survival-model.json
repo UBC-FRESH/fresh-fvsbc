@@ -1,0 +1,24 @@
+{
+  "rows": 45834,
+  "sites": 186,
+  "observed_annual": 0.014710000736973984,
+  "pred_weighted": 0.017340352986397304,
+  "best": "continuous_species_ba",
+  "terms": [
+    "const",
+    "xm",
+    "PL",
+    "HW",
+    "SE",
+    "logdbh",
+    "ba10",
+    "ba10_sq",
+    "PL_ba10",
+    "PL_logdbh",
+    "HW_ba10",
+    "HW_logdbh",
+    "SE_ba10",
+    "SE_logdbh"
+  ],
+  "boot_n": 100
+}

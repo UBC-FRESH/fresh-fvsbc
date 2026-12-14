@@ -1,0 +1,11 @@
+case,region,bec_in,bamax_m2ha,max_ba_m2ha,max_ba_year,final_tph,notes
+legacy_CHS131,712,CHS131,,81.5,200,146,synthetic 1000 TPH FD; falls back to ICHmw2/01 max BA 89
+idf_dk3_01_default,CAR,IDFdk3/01,,52.3,200,72,synthetic 1000 TPH FD; default IDFdk3 max BA 53
+idf_dk3_01_bamax53,CAR,IDFdk3/01,53,52.3,200,72,synthetic; explicit cap
+idf_dk3_01_bamax60,CAR,IDFdk3/01,60,58.5,200,88,synthetic; explicit cap
+idf_dk3_01_bamax66,CAR,IDFdk3/01,66,63.6,190,102,synthetic; explicit cap
+idf_xm_01_default,CAR,IDFxm/01,,34.7,100,41,synthetic; default IDFxm max BA 30
+idf_xm_01_bamax53,CAR,IDFxm/01,53,51.9,190,80,synthetic; explicit cap
+idf_xm_01_bamax54,CAR,IDFxm/01,54,52.8,190,82,synthetic; explicit cap
+actual_kc_legacy,712,CHS131,,77.4,200,401,real 1993 KC tree list KC_IDFdk3_FDI_M__4024754-PSP1; no cut/no calibration
+actual_kc_corrected,CAR,IDFdk3/01,,49.6,180,258,real 1993 KC tree list; no cut/no calibration

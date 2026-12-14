@@ -4,7 +4,7 @@ Workstream: W1 foundation
 Status: active
 Date: 2026-11-02
 Parent issue: #289
-Child issues: #290, #291, #292, #293, #294, #295
+Child issues: #290, #291, #292, #293, #294, #295, #858
 Branch: `feature/bc-calibration`
 Scope decision: all of BC, including the five zones the variant does not resolve today
 
@@ -92,6 +92,15 @@ the capacity envelope, fit mortality and growth multipliers within pre-set bound
 validate on held-out sites and years, and record the claim boundary. That loop is
 the core of this plan. The KC parameter set is a regional pilot and a test case
 for the machinery, not a provincial answer.
+
+### The KC pilot's evidence, in this repository
+
+The pilot's evidence and assumptions register now lives here:
+`notes/reference/fvs-mortality-calibration/` (59 files) and
+`notes/plans/fvs-mortality-calibration-idf.md`, with the BEC rollout plan in
+`notes/plans/fvs-bec-rollout.md`. It was written in a ws4 checkout's working tree
+and landed here in #858 on 2026-12-14. The plans record that the full KC/GL reruns
+and the mortality calibration remain, and that no calibration has been claimed.
 
 ## What the package gets wrong today
 
@@ -402,8 +411,8 @@ and the branch is `feature/bc-calibration`. The next move is W1.1.
 - `notes/reference/fvsbc-validation.md`, the build's own validation evidence.
 - `notes/reference/bc-treelist-and-species.md`, the BC tree record and species list.
 - `notes/triage.md`, the known gaps and what would reopen them.
-- The WS4 workspace's `notes/reference/fvs-mortality-calibration/` and
+- `notes/reference/fvs-mortality-calibration/` and
   `notes/plans/fvs-mortality-calibration-idf.md`, the KC pilot's evidence and
-  assumptions register.
+  assumptions register, landed in this repository in #858.
 - `canada/bc/habtyp.f`, `canada/bc/initre.f`, `canada/bc/sitset.f`, and
   `canada/bc/becset.f` at the pinned FVS source commit.

@@ -1,0 +1,13 @@
+{
+  "intervals": 328,
+  "sites": 186,
+  "trees": 46756,
+  "dead": 5988,
+  "missing": 922,
+  "targets": 104,
+  "bec": [
+    "IDFdk3",
+    "IDFxm"
+  ],
+  "caveat": "Tree-level survival target, not an FVS calibration."
+}

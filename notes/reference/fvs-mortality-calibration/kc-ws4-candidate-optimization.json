@@ -1,0 +1,16 @@
+{
+  "blocks_scheduled": 145,
+  "incumbent_objective": 1228649844.7500436,
+  "constraint_feasible": true,
+  "status_counts": {
+    "below": 35,
+    "met": 3,
+    "above": 3
+  },
+  "product_min": -41.06154791849882,
+  "product_max": 18465.04649082487,
+  "target_note": "27,000 m3/decade even-flow target not met; first-entry-only schedule",
+  "floor_min": 8393.093886729988,
+  "floor_max": 18465.04649082487,
+  "floor_mean": 12709.09460980236
+}

@@ -1,0 +1,3 @@
+model,split,train_rows,test_rows,test_log_loss,test_brier,test_obs_annual,test_pred_weighted
+year_term,train_1993_2004_test_2008_2013,28733,7127,0.9952,0.2644,0.0167,0.0275
+year_term,train_1993_2008_test_2013,38734,5072,0.6197,0.1918,0.0124,0.0627

@@ -1,0 +1,7 @@
+trial,TSA,sites,BA_bias,BA_MAE,TPH_bias,TPH_MAE
+uncalibrated,100 Mile House TSA,43,1.66,3.52,185.06,275.41
+uncalibrated,Williams Lake TSA,49,0.64,3.55,363.26,409.34
+candidate,100 Mile House TSA,43,0.45,3.41,-4.15,255.8
+candidate,Williams Lake TSA,49,-1.87,3.33,73.56,305.69
+v2c,100 Mile House TSA,43,-8.13,8.55,-286.57,370.22
+v2c,Williams Lake TSA,49,-8.77,8.8,-331.32,503.48
